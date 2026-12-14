@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "redact-au"
+version = "0.3.0"
+description = "Local de-identification of free text: rules, known names, spaCy and Australian identifier patterns."
+requires-python = ">=3.10"
+dependencies = ["spacy==3.8.16"]
+
+[project.scripts]
+redact-au = "redact_au.cli:main"
+
+[project.optional-dependencies]
+# en_core_web_lg 3.8.0 is not on PyPI: see README for the install line.
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+redact_au = ["recipes/*.json", "au_patterns/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

@@ -1,0 +1,16 @@
+# Code only. Never commit note text, names, outputs, caches or secrets.
+.venv/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+*.sqlite
+*.db
+*.xlsx
+*.csv
+*.jsonl
+*.log
+.env
+work/
+data/
